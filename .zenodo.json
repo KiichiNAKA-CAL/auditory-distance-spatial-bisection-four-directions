@@ -1,0 +1,21 @@
+{
+  "title": "Auditory distance perception in front, rear, upper, and lower space: data, analysis code, and experiment program",
+  "upload_type": "dataset",
+  "description": "<p>Trial-level data, the analysis script (R) and the experiment program (Python/PsychoPy) for the article <em>Auditory distance perception in front, rear, upper, and lower space: spatial bisection in four directions</em> by Naka, Takeshita, Teraoka, Yamasaki and Kitagawa (manuscript submitted for publication).</p><p>Auditory distance perception was measured with a spatial bisection task in four conditions, with a linear array of eight loudspeakers (20 to 104 cm from the center of the head) extending in front of, behind, above, or below the participant. The four conditions were tested in three experiments with 25 participants each (48 participants in total).</p><p>Contents: <code>data/spatial_bisection_trials.csv</code>, the trial-level data of all participants (no personal information); <code>analysis.R</code>, the script that reproduces the statistics, tables and figure of the task reported in the article; <code>output/</code>, the tables and the figure written by the script; <code>experiment_program/</code>, the program that ran the task. README.md gives the column definitions and the correspondence between the output files and the article.</p><p>Licences: the data are licensed under CC BY 4.0 (DATA_LICENSE.md) and the code under the MIT License (LICENSE).</p>",
+  "creators": [
+    {"name": "Naka, Kiichi", "affiliation": "University of Nagasaki", "orcid": "0000-0001-6476-0058"},
+    {"name": "Takeshita, Natsumi", "affiliation": "University of Nagasaki"},
+    {"name": "Teraoka, Ryo", "affiliation": "Muroran Institute of Technology"},
+    {"name": "Yamasaki, Daiki", "affiliation": "Kyoto University"},
+    {"name": "Kitagawa, Norimichi", "affiliation": "Ritsumeikan University; Yoshika Institute of Psychology"}
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "auditory distance perception",
+    "spatial bisection",
+    "vertical plane",
+    "rear space",
+    "peripersonal space"
+  ]
+}

@@ -1,0 +1,17 @@
+quantity,count
+participants tested,48
+participants tested in the experiment: front_rear,25
+participants tested in the experiment: above,25
+participants tested in the experiment: below,25
+participants tested in more than one experiment,18
+participants tested in all three experiments,9
+data sets,100
+data sets in the condition: front,25
+data sets in the condition: rear,25
+data sets in the condition: above,25
+data sets in the condition: below,25
+data sets excluded by the goodness-of-fit criterion,8
+data sets excluded because of a negative slope,1
+data sets analyzed,91
+participants analyzed,47
+participants analyzed in more than one condition,28

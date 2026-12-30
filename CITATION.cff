@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite the repository (and the article once published)."
+title: "Auditory distance perception in front, rear, upper, and lower space: data, analysis code, and experiment program"
+type: dataset
+authors:
+  - family-names: Naka
+    given-names: Kiichi
+    orcid: "https://orcid.org/0000-0001-6476-0058"
+    affiliation: "University of Nagasaki"
+  - family-names: Takeshita
+    given-names: Natsumi
+    affiliation: "University of Nagasaki"
+  - family-names: Teraoka
+    given-names: Ryo
+    affiliation: "Muroran Institute of Technology"
+  - family-names: Yamasaki
+    given-names: Daiki
+    affiliation: "Kyoto University"
+  - family-names: Kitagawa
+    given-names: Norimichi
+    affiliation: "Ritsumeikan University; Yoshika Institute of Psychology"
+version: 1.0.0
+date-released: "2026-12-30"
+repository-code: "https://github.com/KiichiNAKA-CAL/auditory-distance-spatial-bisection-four-directions"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - auditory distance perception
+  - spatial bisection
+  - vertical plane
+  - rear space
+  - peripersonal space

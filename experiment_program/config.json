@@ -1,0 +1,29 @@
+{
+    "audio": {
+        "device_name": "MADIface",
+        "sample_rate": 44100,
+        "n_channels": 8
+    },
+    "speakers": {
+        "distances_cm": [20, 32, 44, 56, 68, 80, 92, 104],
+        "amplitudes":   [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8]
+    },
+    "stimulus": {
+        "duration_ms": 100,
+        "rise_fall_ms": 10,
+        "isi_ms": 500,
+        "iti_ms": 2000
+    },
+    "experiment": {
+        "n_trials": 60,
+        "n_practice": 10
+    },
+    "quest": {
+        "start_val_cm": 62.0,
+        "start_val_sd_cm": 20.0,
+        "p_threshold": 0.5,
+        "beta": 3.5,
+        "delta": 0.01,
+        "gamma": 0.0
+    }
+}
