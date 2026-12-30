@@ -6,6 +6,8 @@ Trial-level data, the analysis script (R) and the experiment program (Python/Psy
 > *Auditory distance perception in front, rear, upper, and lower space: spatial bisection in four directions.*
 > Manuscript submitted for publication.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798272.svg)](https://doi.org/10.5281/zenodo.25798272)
+
 ## Contents
 
 ```

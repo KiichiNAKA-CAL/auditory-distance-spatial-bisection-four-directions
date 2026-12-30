@@ -22,6 +22,7 @@ authors:
 version: 1.0.0
 date-released: "2026-12-30"
 repository-code: "https://github.com/KiichiNAKA-CAL/auditory-distance-spatial-bisection-four-directions"
+doi: "10.5281/zenodo.25798272"
 license:
   - MIT
   - CC-BY-4.0
