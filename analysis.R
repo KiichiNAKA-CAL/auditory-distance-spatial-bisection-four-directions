@@ -58,19 +58,24 @@ tint <- function(col, a = 0.55) {
 BAR_COLORS <- tint(COLORS)
 SYMBOLS    <- setNames(c(21, 22, 24, 25), CONDITIONS)     # circle, square, triangles up and down
 
-theme_set(theme_classic(base_size = 9) +
-  theme(panel.grid.major = element_line(colour = "grey85", linewidth = 0.3),
+# Fig. 2 is drawn at its published size (two columns, 17 cm wide): text of 8 and 9 pt, and lines
+# of at least 0.5 pt (a linewidth of 1 is 2.13 pt, so 0.24 is 0.51 pt).
+FIG_WIDTH  <- 17 / 2.54                                   # inches
+FIG_HEIGHT <- 2.4                                         # inches
+THIN_LINE  <- 0.24
+
+theme_set(theme_classic(base_size = 9, base_family = "Helvetica") +
+  theme(panel.grid.major = element_line(colour = "grey85", linewidth = THIN_LINE),
         panel.grid.minor = element_blank(),
-        axis.line = element_line(colour = "black", linewidth = 0.4),
-        axis.ticks = element_line(colour = "black", linewidth = 0.4),
-        axis.text = element_text(colour = "black"),
-        axis.title = element_text(colour = "black"),
+        axis.line = element_line(colour = "black", linewidth = 0.3),
+        axis.ticks = element_line(colour = "black", linewidth = 0.3),
+        axis.text = element_text(size = 8, colour = "black"),
+        axis.title = element_text(size = 9, colour = "black"),
         plot.title = element_text(size = 9, colour = "black"),
         plot.title.position = "plot",
-        strip.background = element_blank(),
-        strip.text = element_text(colour = "black"),
-        legend.text = element_text(colour = "black"),
-        legend.position = "bottom"))
+        plot.margin = margin(3, 3, 3, 3),
+        legend.text = element_text(size = 8, colour = "black"),
+        legend.key.size = unit(10, "pt")))
 
 
 trials <- read_csv(trials_file, show_col_types = FALSE,
@@ -216,14 +221,15 @@ points <- fig_data |> select(participant, condition, starts_with("prop_far_")) |
   mutate(x = probe_cm + (as.numeric(condition) - (length(CONDITIONS) + 1) / 2) * 1.2)
 
 fig2a <- ggplot() +
-  geom_hline(yintercept = 0.5, linetype = "dotted", colour = "black", linewidth = 0.3) +
-  geom_vline(xintercept = MIDPOINT, linetype = "dotted", colour = "black", linewidth = 0.3) +
+  geom_hline(yintercept = 0.5, linetype = "dotted", colour = "black", linewidth = THIN_LINE) +
+  geom_vline(xintercept = MIDPOINT, linetype = "dotted", colour = "black",
+             linewidth = THIN_LINE) +
   geom_ribbon(data = curves, aes(x, ymin = lo, ymax = hi, fill = condition), alpha = 0.22) +
-  geom_line(data = curves, aes(x, mean, colour = condition), linewidth = 0.9) +
+  geom_line(data = curves, aes(x, mean, colour = condition), linewidth = 0.612) +
   geom_errorbar(data = points, aes(x, ymin = lo, ymax = hi, colour = condition),
-                width = 1.5, linewidth = 0.4) +
+                width = 1.5, linewidth = 0.272) +
   geom_point(data = points, aes(x, mean, colour = condition, shape = condition),
-             fill = "white", size = 2.2, stroke = 0.9) +
+             fill = "white", size = 1.496, stroke = 0.612) +
   scale_colour_manual(values = COLORS, name = NULL, drop = FALSE) +
   scale_shape_manual(values = SYMBOLS, name = NULL, drop = FALSE) +
   scale_fill_manual(values = COLORS, name = NULL, drop = FALSE) +
@@ -241,12 +247,12 @@ bar_panel <- function(column, ylab, title, zero_line, y_scale) {
   s <- mean_ci(d)
   ggplot() +
     geom_col(data = s, aes(condition, mean, fill = condition), width = 0.6) +
-    { if (zero_line) geom_hline(yintercept = 0, colour = "black", linewidth = 0.3) } +
+    { if (zero_line) geom_hline(yintercept = 0, colour = "black", linewidth = THIN_LINE) } +
     geom_point(data = d, aes(condition, value),
                position = position_jitter(width = 0.12, height = 0, seed = 1),
-               colour = "black", alpha = 0.2, size = 1.5) +
+               colour = "black", alpha = 0.2, size = 1.02) +
     geom_errorbar(data = s, aes(condition, ymin = lo, ymax = hi),
-                  width = 0.15, linewidth = 0.6, colour = "black") +
+                  width = 0.15, linewidth = 0.408, colour = "black") +
     scale_fill_manual(values = BAR_COLORS, guide = "none", drop = FALSE) +
     scale_x_discrete(drop = FALSE) +
     y_scale +
@@ -261,7 +267,7 @@ fig2c <- bar_panel("threshold_cm", "\u03c3 (cm)", "C  Threshold (\u03c3)", zero_
 
 ggsave(file.path(figure_dir, "figure2_psychometric_bias_threshold.png"),
        (fig2a | fig2b | fig2c) + plot_layout(widths = c(1.5, 1, 1)),
-       width = 11, height = 3.6, dpi = 200, bg = "white")
+       width = FIG_WIDTH, height = FIG_HEIGHT, dpi = 600, bg = "white")
 
 
 # ---- 6. Session information and summary ----------------------------------------------------
